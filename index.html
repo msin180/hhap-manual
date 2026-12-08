@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HHAP かんたん操作マニュアル（図解版）</title>
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="HHAPマニュアル">
+<meta name="theme-color" content="#0b3556">
+<style>
+  :root{
+    --ink:#1c2733; --sub:#5a6b7a; --line:#d8e0e8; --bg:#f4f7fa; --card:#ffffff;
+    --accent:#0e7fd6; --cyan:#00b8d4; --green:#2e9e4f; --magenta:#e91e9c;
+    --orange:#f57c00; --yellow:#c9a100; --red:#d64545;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic UI",sans-serif;
+    line-height:1.75;font-size:16px;}
+  .wrap{max-width:880px;margin:0 auto;padding:24px 16px 64px;}
+  header.hero{background:linear-gradient(135deg,#0b3556,#0e7fd6);color:#fff;border-radius:16px;
+    padding:28px 26px;margin-bottom:22px;}
+  header.hero h1{margin:0 0 6px;font-size:27px;letter-spacing:.02em;}
+  header.hero p{margin:0;opacity:.92;font-size:14.5px;}
+  section{background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:22px 24px;margin-bottom:20px;}
+  h2{font-size:21px;margin:0 0 14px;padding-left:12px;border-left:6px solid var(--accent);}
+  h3{font-size:17px;margin:20px 0 8px;}
+  p{margin:8px 0;}
+  .small{font-size:13.5px;color:var(--sub);}
+  .fig{display:flex;gap:20px;flex-wrap:wrap;align-items:flex-start;margin:12px 0;}
+  .fig .art{flex:0 0 auto;background:#0a0f0a;border-radius:10px;padding:10px;}
+  .fig .art.light{background:#eef3f7;border:1px solid var(--line);}
+  .fig .cap{flex:1 1 260px;min-width:240px;}
+  .fig .cap ul{margin:6px 0;padding-left:20px;}
+  .fig .cap li{margin:5px 0;}
+  .figtitle{font-size:13px;color:var(--sub);text-align:center;margin-top:6px;}
+  ol.steps{margin:8px 0;padding-left:24px;}
+  ol.steps li{margin:7px 0;}
+  .point{background:#eaf4fd;border:1px solid #bcdcF7;border-radius:10px;padding:12px 16px;margin:14px 0;}
+  .point b{color:var(--accent);}
+  .warn{background:#fdf1ec;border:1px solid #f3c6b3;border-radius:10px;padding:12px 16px;margin:14px 0;}
+  table{border-collapse:collapse;width:100%;margin:12px 0;font-size:15px;}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;}
+  th{background:#eef3f7;}
+  .btn{display:inline-block;background:#20303e;color:#fff;border-radius:6px;
+    padding:0 9px;font-size:13.5px;font-weight:700;line-height:1.9;white-space:nowrap;}
+  .btn.sub{background:#546e7a;}
+  .btn.mode{background:#0e7fd6;}
+  .key{color:var(--accent);font-weight:700;}
+  .flow{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin:14px 0;}
+  .flow .step{flex:1 1 150px;background:#eef6fd;border:1px solid #bcdcf7;border-radius:10px;padding:10px 12px;font-size:14.5px;}
+  .flow .step b{display:block;color:var(--accent);margin-bottom:2px;}
+  .flow .arrow{align-self:center;font-size:20px;color:var(--accent);font-weight:700;}
+  .powergrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0;}
+  .powergrid .cell{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:#fbfdfe;}
+  .powergrid .cell b{font-size:16px;}
+  .on{color:var(--green);font-weight:700;}
+  .off{color:var(--sub);font-weight:700;}
+  .chg{color:var(--orange);font-weight:700;}
+  .ledrow{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0;}
+  .ledbox{flex:1 1 180px;border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:14.5px;}
+  .dot{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:7px;vertical-align:-2px;}
+  .toc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 24px;margin-bottom:20px;}
+  .toc ol{margin:6px 0;padding-left:22px;}
+  .toc li{margin:3px 0;}
+  .toc a{color:var(--accent);text-decoration:none;}
+  footer{color:var(--sub);font-size:13px;text-align:center;margin-top:8px;}
+  @media print{ body{background:#fff;} section,.toc{border-color:#bbb;} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <h1>HHAP かんたん操作マニュアル</h1>
+  <p>HH Aircraft Radar System ― 近くを飛ぶ飛行機を映し出すレーダーです。図を見ながら、順番に覚えていきましょう。<br>
+  対象ファームウェア：メイン fixed48 ／ サブ fixed7（2026-12-08 時点）</p>
+</header>
+
+<div class="toc">
+  <b>もくじ</b>
+  <ol>
+    <li><a href="#body">本体の図 ― 画面とボタンの場所</a></li>
+    <li><a href="#power">電源と充電</a></li>
+    <li><a href="#start">起動とWi-Fi接続</a></li>
+    <li><a href="#basic">まず覚える3つの操作</a></li>
+    <li><a href="#radar">レーダーモード（ふつうの画面）</a></li>
+    <li><a href="#near">NearMode ― 近くの飛行機を追いかける</a></li>
+    <li><a href="#airport">空港モード ― 離陸と着陸を眺める</a></li>
+    <li><a href="#special">特別機モード ― 軍用機とヘリだけ</a></li>
+    <li><a href="#zukan">図鑑 ― 見つけた飛行機をコレクション</a></li>
+    <li><a href="#modes">モード表示の早見表</a></li>
+    <li><a href="#trouble">困ったとき</a></li>
+  </ol>
+</div>
+
+<section id="body">
+  <h2>1. 本体の図 ― 画面とボタンの場所</h2>
+  <p>画面は3つあります。それぞれ役割が違います。</p>
+  <div class="fig">
+    <div>
+      <div class="art light">
+      <svg width="520" height="400" viewBox="0 0 640 470" font-family="sans-serif">
+        <!-- case -->
+        <rect x="90" y="45" width="470" height="395" rx="26" fill="#f7f7f5" stroke="#b9c2c9" stroke-width="2"/>
+        <!-- GPS antenna -->
+        <rect x="295" y="26" width="52" height="20" rx="4" fill="#c9b18c" stroke="#8f7c58"/>
+        <!-- S3 top (in front of the power switch, monitor side) -->
+        <circle cx="208" cy="41" r="8" fill="#dfe6ea" stroke="#90a0ab" stroke-width="2"/>
+        <!-- alert LED top right -->
+        <circle cx="520" cy="37" r="6" fill="#ffb300" stroke="#c68400" stroke-width="1.5"/>
+        <!-- SW11 top rear (toggle) -->
+        <rect x="136" y="31" width="40" height="13" rx="3" fill="#546e7a"/>
+        <rect x="151" y="21" width="9" height="15" rx="2" fill="#37474f" transform="rotate(-14 155 36)"/>
+        <!-- U1 -->
+        <rect x="115" y="75" width="168" height="224" fill="#0a140a" stroke="#333" stroke-width="2"/>
+        <circle cx="199" cy="215" r="62" fill="none" stroke="#1e6b1e" stroke-width="2"/>
+        <circle cx="199" cy="215" r="41" fill="none" stroke="#1e6b1e" stroke-width="1.5"/>
+        <circle cx="199" cy="215" r="20" fill="none" stroke="#1e6b1e" stroke-width="1.5"/>
+        <circle cx="199" cy="215" r="3" fill="#7ee787"/>
+        <circle cx="235" cy="180" r="4" fill="#39d353"/>
+        <circle cx="165" cy="245" r="4" fill="#00e5ff"/>
+        <text x="125" y="95" font-size="11" fill="#7ee787">ANA123 B738</text>
+        <text x="125" y="290" font-size="10" fill="#9e9e9e">R=10-50</text>
+        <text x="238" y="290" font-size="10" fill="#9e9e9e">RADAR</text>
+        <!-- knob + KO -->
+        <circle cx="215" cy="352" r="27" fill="#37474f" stroke="#222" stroke-width="2"/>
+        <circle cx="215" cy="352" r="6" fill="#90a4ae"/>
+        <circle cx="140" cy="352" r="11" fill="#eceff1" stroke="#78909c" stroke-width="2"/>
+        <!-- U2 -->
+        <rect x="330" y="75" width="205" height="112" fill="#0a140a" stroke="#333" stroke-width="2"/>
+        <text x="342" y="100" font-size="14" fill="#00e5ff">R:10-50km C:14</text>
+        <text x="342" y="126" font-size="13" fill="#00e5ff">ANA123 12.3km NE</text>
+        <text x="342" y="150" font-size="12" fill="#ffd54f">8/3/2/1/0</text>
+        <text x="342" y="172" font-size="11" fill="#cfe8cf">HomeWiFi BAT:87%</text>
+        <!-- U3 -->
+        <rect x="330" y="215" width="150" height="84" fill="#0a0f0a" stroke="#333" stroke-width="2"/>
+        <text x="340" y="238" font-size="11" fill="#fff">ANA123  JAL456</text>
+        <text x="340" y="258" font-size="11" fill="#00e5ff">SKY789  ADO012</text>
+        <text x="340" y="278" font-size="11" fill="#fff">APJ345  FDA678</text>
+        <!-- USB slot -->
+        <rect x="492" y="222" width="42" height="60" rx="4" fill="#dfe6ea" stroke="#90a0ab"/>
+        <circle cx="513" cy="252" r="4" fill="#39d353"/>
+        <!-- SW A-J -->
+        <g font-size="10" text-anchor="middle" fill="#37474f">
+          <rect x="330" y="322" width="34" height="24" rx="5" fill="#eceff1" stroke="#90a0ab"/><text x="347" y="338">I</text>
+          <rect x="372" y="322" width="34" height="24" rx="5" fill="#eceff1" stroke="#90a0ab"/><text x="389" y="338">G</text>
+          <rect x="414" y="322" width="34" height="24" rx="5" fill="#eceff1" stroke="#90a0ab"/><text x="431" y="338">E</text>
+          <rect x="456" y="322" width="34" height="24" rx="5" fill="#eceff1" stroke="#90a0ab"/><text x="473" y="338">C</text>
+          <rect x="498" y="322" width="34" height="24" rx="5" fill="#eceff1" stroke="#90a0ab"/><text x="515" y="338">A</text>
+          <rect x="330" y="356" width="34" height="24" rx="5" fill="#eceff1" stroke="#90a0ab"/><text x="347" y="372">J</text>
+          <rect x="372" y="356" width="34" height="24" rx="5" fill="#eceff1" stroke="#90a0ab"/><text x="389" y="372">H</text>
+          <rect x="414" y="356" width="34" height="24" rx="5" fill="#eceff1" stroke="#90a0ab"/><text x="431" y="372">F</text>
+          <rect x="456" y="356" width="34" height="24" rx="5" fill="#eceff1" stroke="#90a0ab"/><text x="473" y="372">D</text>
+          <rect x="498" y="356" width="34" height="24" rx="5" fill="#eceff1" stroke="#90a0ab"/><text x="515" y="372">B</text>
+        </g>
+        <!-- S1 S2 right side -->
+        <rect x="562" y="95" width="16" height="42" rx="4" fill="#546e7a"/>
+        <rect x="562" y="215" width="16" height="42" rx="4" fill="#546e7a"/>
+        <!-- logo -->
+        <text x="118" y="428" font-size="15" font-weight="bold" fill="#546e7a">HHAP</text>
+        <!-- labels -->
+        <g font-size="13" fill="#1c2733">
+          <text x="8" y="120">U1 メイン画面</text>
+          <text x="8" y="330">KOボタン</text>
+          <text x="150" y="415">ロータリー（押せる）</text>
+          <text x="583" y="112">S1</text>
+          <text x="583" y="232">S2</text>
+          <text x="192" y="20">S3</text>
+          <text x="300" y="18">GPS</text>
+          <text x="88" y="20">電源 SW11</text>
+          <text x="448" y="20">アラートLED</text>
+        </g>
+        <g stroke="#90a0ab" stroke-width="1">
+          <line x1="88" y1="116" x2="113" y2="130"/>
+          <line x1="86" y1="326" x2="126" y2="344"/>
+          <line x1="583" y1="116" x2="580" y2="116"/>
+          <line x1="583" y1="236" x2="580" y2="236"/>
+          <line x1="204" y1="24" x2="207" y2="32"/>
+          <line x1="330" y1="22" x2="322" y2="27"/>
+          <line x1="140" y1="24" x2="148" y2="30"/>
+          <line x1="500" y1="24" x2="516" y2="31"/>
+        </g>
+      </svg>
+      </div>
+      <div class="figtitle">本体の正面図（模式図）</div>
+    </div>
+    <div class="cap">
+      <ul>
+        <li><b>U1（左の大画面）</b>：レーダーの絵が出るメイン画面</li>
+        <li><b>U2（右上）</b>：数字の情報画面。近くの飛行機やバッテリーなど</li>
+        <li><b>U3（右下）</b>：飛行機のリスト。選んでいる飛行機が水色になる</li>
+        <li><b>ロータリー</b>：回すと選択が動く。押すこともできる（＝Push）</li>
+        <li><b>KOボタン</b>：ロータリーの左の小さいボタン。主にレンジ（距離）の切替</li>
+        <li><b>SW-A〜SW-J</b>：前面下の10個のボタン。並びは右上から蛇行（右端の列が上がA・下がB、その左の列がC・D、…と続く）で、モードごとに働きが変わる</li>
+        <li><b>S1（右上トグル）</b>：レーダー ⇔ NearMode の切替</li>
+        <li><b>S2（右下トグル）</b>：一般機 ⇔ 特別機 の切替</li>
+        <li><b>S3</b>：天面の、電源スイッチの手前（モニタ側）にある小ボタン。Wi-Fi開始・スリープ・ミュート</li>
+        <li><b>アラートLED</b>：天面の右側にあるランプ。近くの飛行機やロックオンを知らせる</li>
+      </ul>
+      <p class="small">U3の右のスロットはメイン機のUSB差込口（ふだんはフタをしています）。緑の光はメイン機のLEDです。</p>
+    </div>
+  </div>
+</section>
+
+<section id="power">
+  <h2>2. 電源と充電</h2>
+  <p>電源スイッチは <span class="btn sub">SW11</span>（本体の天面・奥にあるトグルスイッチ。<b>奥に倒すとON、手前に倒すとOFF</b>）。USBケーブルをつないだかどうかで、動きがこう変わります。</p>
+  <div class="powergrid">
+    <div class="cell"><b>スイッチ ON ＋ USBあり</b><br><span class="on">システムON</span> ＋ <span class="chg">充電中</span></div>
+    <div class="cell"><b>スイッチ ON ＋ USBなし</b><br><span class="on">システムON</span>（バッテリーで動作）</div>
+    <div class="cell"><b>スイッチ OFF ＋ USBあり</b><br><span class="off">システムOFF</span> ＋ <span class="chg">充電だけする</span></div>
+    <div class="cell"><b>スイッチ OFF ＋ USBなし</b><br><span class="off">完全にOFF</span></div>
+  </div>
+  <div class="point"><b>覚え方：</b>充電はスイッチに関係なく行われます。画面が動くのはスイッチONのときだけです。バッテリー残量は U2 の画面に <b>BAT:xx%</b> と出ます（満充電で約95〜100%が正常です）。</div>
+</section>
+
+<section id="start">
+  <h2>3. 起動とWi-Fi接続</h2>
+  <p>飛行機の情報はインターネットから取るので、最初にWi-Fiへつなぎます。一度つなげば、次からは選ぶだけです。</p>
+  <div class="flow">
+    <div class="step"><b>① 電源ON</b>SW11を入れる。ロゴが出て待機画面になる</div>
+    <div class="arrow">→</div>
+    <div class="step"><b>② S3を短く押す</b>Wi-Fiを探しに行く</div>
+    <div class="arrow">→</div>
+    <div class="step"><b>③ SSIDを選ぶ</b>ロータリーで自宅のWi-Fiを選ぶ</div>
+    <div class="arrow">→</div>
+    <div class="step"><b>④ KOを短く押す</b>接続してレーダー開始！</div>
+  </div>
+  <h3>初めてのWi-Fiを登録するとき（設定用APモード）</h3>
+  <ol class="steps">
+    <li>SSID選択画面で <span class="btn">KO</span> を<b>長押し</b>（約1秒）します。</li>
+    <li>スマホやPCのWi-Fiで <b>HHAP-SETUP</b> につなぎます。</li>
+    <li>ブラウザで <b>192.168.4.1</b> を開き、自宅Wi-Fiの名前とパスワードを入れて保存します。</li>
+    <li>自動でSSID選択画面に戻るので、③④の手順で接続します。</li>
+  </ol>
+  <p class="small">SSID選択画面では、<b>S3短押し＝探し直し</b>、<b>S3長押し＝選んだSSIDを消す</b> こともできます。保存済みが無い場合は、自動で設定用APモードになります。</p>
+</section>
+
+<section id="basic">
+  <h2>4. まず覚える3つの操作</h2>
+  <p>レーダー画面では、この3つが基本です。</p>
+  <table>
+    <tr><th style="width:170px">操作</th><th>何が起きるか</th></tr>
+    <tr><td><span class="key">ロータリーを回す</span><br>または <span class="btn">SW-A</span> <span class="btn">SW-B</span></td>
+        <td>飛行機の<b>選択</b>が前後に動きます。選択中の飛行機は<b>水色</b>で大きく表示されます。U3のリストでも水色になります。</td></tr>
+    <tr><td><span class="key">ロータリーを押す</span>（Push）</td>
+        <td>U2の表示が「情報（A）」⇔「詳細（B）」で切り替わります。詳細では選んだ飛行機の登録番号や高度などが見られます。</td></tr>
+    <tr><td><span class="btn">KO</span> を短く押す</td>
+        <td>レーダーの<b>距離（レンジ）</b>が切り替わります。0-10km → 10-50km → 50-100km → … と順番に変わります。</td></tr>
+  </table>
+  <div class="point"><b>長押しについて：</b>ボタンによっては「長押し（約1秒）」で別の働きをします。このマニュアルでは <b>短押し</b>／<b>長押し</b> と書き分けています。</div>
+  <p>そのほかの共通操作：<span class="btn sub">S3</span> <b>短押し＝スリープ</b>（画面を消す／戻す）、<b>長押し＝アラート音ではなくLEDの点滅ミュート</b>です。</p>
+</section>
+
+<section id="radar">
+  <h2>5. レーダーモード（ふつうの画面）</h2>
+  <p><span class="btn sub">S1</span> と <span class="btn sub">S2</span> が両方とも NO側（一般側）のときの基本モードです。一般の旅客機だけが表示されます。</p>
+
+  <h3>U1 ― レーダー画面の見方</h3>
+  <div class="fig">
+    <div>
+      <div class="art">
+      <svg width="264" height="352" viewBox="0 0 240 320" font-family="sans-serif">
+        <rect width="240" height="320" fill="#061206"/>
+        <text x="8" y="18" font-size="11" fill="#7ee787">ANA123 B738 HND-OKA</text>
+        <text x="8" y="34" font-size="10" fill="#a5d6a7">All Nippon Airways</text>
+        <text x="8" y="56" font-size="10" fill="#cfe8cf">WXR CLEAR 18C</text>
+        <text x="196" y="56" font-size="10" fill="#cfe8cf">風 →</text>
+        <circle cx="120" cy="195" r="105" fill="none" stroke="#1e6b1e" stroke-width="2"/>
+        <circle cx="120" cy="195" r="70" fill="none" stroke="#1e6b1e" stroke-width="1.5"/>
+        <circle cx="120" cy="195" r="35" fill="none" stroke="#1e6b1e" stroke-width="1.5"/>
+        <text x="115" y="82" font-size="11" fill="#7ee787">N</text>
+        <circle cx="120" cy="195" r="3.5" fill="#fff"/>
+        <!-- plane icons -->
+        <g fill="#39d353">
+          <path transform="translate(160,140)" d="M0,-9 L2,-2 L8,4 L8,6 L2,4 L2,8 L4,10 L4,12 L0,11 L-4,12 L-4,10 L-2,8 L-2,4 L-8,6 L-8,4 L-2,-2 Z"/>
+          <path transform="translate(80,240) rotate(40)" d="M0,-9 L2,-2 L8,4 L8,6 L2,4 L2,8 L4,10 L4,12 L0,11 L-4,12 L-4,10 L-2,8 L-2,4 L-8,6 L-8,4 L-2,-2 Z"/>
+          <path transform="translate(185,235) rotate(-30)" d="M0,-9 L2,-2 L8,4 L8,6 L2,4 L2,8 L4,10 L4,12 L0,11 L-4,12 L-4,10 L-2,8 L-2,4 L-8,6 L-8,4 L-2,-2 Z"/>
+        </g>
+        <g fill="#00e5ff">
+          <path transform="translate(95,120) scale(1.3) rotate(15)" d="M0,-9 L2,-2 L8,4 L8,6 L2,4 L2,8 L4,10 L4,12 L0,11 L-4,12 L-4,10 L-2,8 L-2,4 L-8,6 L-8,4 L-2,-2 Z"/>
+        </g>
+        <text x="104" y="106" font-size="9" fill="#00e5ff">ANA123</text>
+        <text x="8" y="308" font-size="11" fill="#9e9e9e">R=10-50</text>
+        <text x="192" y="308" font-size="11" fill="#9e9e9e">RADAR</text>
+      </svg>
+      </div>
+      <div class="figtitle">U1 レーダー画面（模式図）</div>
+    </div>
+    <div class="cap">
+      <ul>
+        <li><b>上</b>が北。円の中心が自分のいる場所です</li>
+        <li><b>いちばん上の2行</b>：選択中の飛行機（便名・機種・行き先）と航空会社</li>
+        <li><b>左上の WXR</b>：天気と気温。<b>右上</b>は風の向き</li>
+        <li><b>緑の点</b>が飛行機。<b>水色</b>は選択中の飛行機（少し大きく出ます）</li>
+        <li><b>左下 R=10-50</b>：今のレンジ（中心から10〜50kmの範囲を表示中）</li>
+        <li><b>右下 RADAR</b>：今のモード名。ここを見れば今どのモードか分かります</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>レンジ（距離）の変え方</h3>
+  <div class="flow">
+    <div class="step"><b>KO短押し</b>バンドが順番に切り替わる<br>0-10 → 10-50 → 50-100 → … → 400-450km</div>
+    <div class="arrow">／</div>
+    <div class="step"><b>KO長押し</b>自由調整モードに入る。ロータリーで中心距離（25〜425km）を動かし、<b>Pushで確定</b>。表示は中心±25km</div>
+  </div>
+
+  <h3>U2 ― 情報画面（A）と詳細画面（B）</h3>
+  <div class="fig">
+    <div>
+      <div class="art">
+      <svg width="320" height="172" viewBox="0 0 320 172" font-family="sans-serif">
+        <rect width="320" height="172" fill="#061206"/>
+        <text x="8" y="30" font-size="19" fill="#00e5ff">R:10-50km C:14</text>
+        <text x="8" y="66" font-size="17" fill="#00e5ff">ANA123 12.3km NE</text>
+        <text x="8" y="100" font-size="19" fill="#ffd54f">8/3/2/1/0</text>
+        <text x="8" y="132" font-size="14" fill="#cfe8cf">HomeWiFi BAT:87%</text>
+        <text x="230" y="160" font-size="13" fill="#cfe8cf">12/08 15:40</text>
+      </svg>
+      </div>
+      <div class="figtitle">U2 Aモード（情報）</div>
+    </div>
+    <div class="cap">
+      <ul>
+        <li><b>1行目</b>：レンジと、表示中の飛行機の数</li>
+        <li><b>2行目</b>：いちばん近い飛行機（便名・距離・方角）</li>
+        <li><b>3行目</b>：距離ごとの飛行機の数（近い順に 0-50 / 50-150 / 150-250 / 250-350 / 350-450km）</li>
+        <li><b>4行目</b>：Wi-Fi名とバッテリー残量</li>
+        <li><b>5行目</b>：日時</li>
+      </ul>
+    </div>
+  </div>
+  <div class="fig">
+    <div>
+      <div class="art">
+      <svg width="320" height="172" viewBox="0 0 320 172" font-family="sans-serif">
+        <rect width="320" height="172" fill="#061206"/>
+        <g font-size="15" fill="#cfe8cf">
+          <text x="8" y="26" fill="#00e5ff">DETAIL: ANA123 (B738)</text>
+          <text x="8" y="52">ROUTE: HND-&gt;OKA</text>
+          <text x="8" y="78">REG: JA123A</text>
+          <text x="8" y="104">OP: All Nippon Airways</text>
+          <text x="8" y="130">DIST:12.3km</text>
+          <text x="8" y="156">ALT:3048m</text>
+        </g>
+        <text x="302" y="160" font-size="13" fill="#00e5ff">v</text>
+      </svg>
+      </div>
+      <div class="figtitle">U2 Bモード（詳細・全12行の一部）</div>
+    </div>
+    <div class="cap">
+      <ul>
+        <li><b>Push</b>で A⇔B が切り替わります</li>
+        <li>詳細は全部で<b>12行</b>（便名・路線・登録番号・運航者・距離・高度・速度・昇降・方角・針路・スコーク・HEX）</li>
+        <li><span class="btn">SW-A</span> <span class="btn">SW-B</span> で1行ずつスクロールできます</li>
+        <li>図鑑に登録済みの飛行機は、1行目の最後に <b>*</b> が付きます</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>U3 ― リスト画面</h3>
+  <p>U3には便名のリストが<b>2列</b>で出ます。選択中の飛行機が水色です。ロータリーやSW-A/SW-Bで選択を動かすと、U1・U2も連動します。</p>
+</section>
+
+<section id="near">
+  <h2>6. NearMode ― 近くの飛行機を追いかける</h2>
+  <p><span class="btn sub">S1</span> を <b>NC側</b> に倒すと入ります。家から<b>10km以内</b>に入った飛行機だけを追うモードです。戻すときは S1 を NO側へ。</p>
+  <div class="fig">
+    <div>
+      <div class="art">
+      <svg width="264" height="352" viewBox="0 0 240 320" font-family="sans-serif">
+        <rect width="240" height="320" fill="#061206"/>
+        <text x="8" y="18" font-size="11" fill="#7ee787">JAL456 A359 HND-CTS</text>
+        <text x="8" y="34" font-size="10" fill="#a5d6a7">Japan Airlines</text>
+        <circle cx="120" cy="185" r="105" fill="none" stroke="#1e6b1e" stroke-width="2"/>
+        <circle cx="120" cy="185" r="70" fill="none" stroke="#1e6b1e" stroke-width="1.5"/>
+        <circle cx="120" cy="185" r="35" fill="none" stroke="#8d2a6d" stroke-width="1.5" stroke-dasharray="5 4"/>
+        <text x="126" y="160" font-size="9" fill="#e91e9c">10km</text>
+        <circle cx="120" cy="185" r="3.5" fill="#fff"/>
+        <path d="M60,120 Q90,150 130,165 T215,150" fill="none" stroke="#e91e9c" stroke-width="2.5"/>
+        <g fill="#00e5ff">
+          <path transform="translate(215,150) scale(1.3) rotate(80)" d="M0,-9 L2,-2 L8,4 L8,6 L2,4 L2,8 L4,10 L4,12 L0,11 L-4,12 L-4,10 L-2,8 L-2,4 L-8,6 L-8,4 L-2,-2 Z"/>
+        </g>
+        <text x="8" y="308" font-size="11" fill="#9e9e9e">R=0-75</text>
+        <text x="168" y="308" font-size="11" fill="#9e9e9e">NEAR LOCK</text>
+      </svg>
+      </div>
+      <div class="figtitle">NearMode：ロックして追いかけている様子</div>
+    </div>
+    <div class="cap">
+      <ul>
+        <li>入ると自動でレンジが <b>0-10km</b> になり、出ると元のレンジに戻ります（NearMode中はKOは効きません）</li>
+        <li>U3は10km以内の飛行機リスト、U2は常に選択中の飛行機の詳細になります</li>
+        <li><span class="btn">SW-C</span> <b>短押し＝ロックオン</b>。ロックした飛行機は10kmの外に出ても<b>450kmまで追いかけます</b></li>
+        <li>追跡中は<b>ピンク色の軌跡</b>が描かれ、画面のレンジは距離に合わせて自動で広がっていきます（広がるだけ）</li>
+        <li>やめるときは <span class="btn">SW-C</span> <b>長押し</b>。S1を戻す、450km以上離れる、約10秒見失う、でも自動で外れます</li>
+      </ul>
+    </div>
+  </div>
+  <h3>アラートLEDの意味</h3>
+  <div class="ledrow">
+    <div class="ledbox"><span class="dot" style="background:#ffb300"></span><b>点滅</b><br>10km以内に飛行機がいます（全部が11km以上に離れると消えます）</div>
+    <div class="ledbox"><span class="dot" style="background:#ffb300"></span><b>点灯</b><br>ロックオン中です（点滅より優先）</div>
+    <div class="ledbox"><span class="dot" style="background:#cfd8dc"></span><b>消灯</b><br>近くに飛行機はいません</div>
+  </div>
+  <p class="small">点滅は <span class="btn sub">S3</span> 長押しでミュートできます（ロック中の点灯は消えません）。空港モードのあいだはアラート自体が止まります。</p>
+</section>
+
+<section id="airport">
+  <h2>7. 空港モード ― 離陸と着陸を眺める</h2>
+  <p>空港ボタンを押すと、その空港の滑走路を中心にした画面になります。</p>
+  <table>
+    <tr><th>ボタン</th><th>空港</th><th>滑走路（短押しで順番に切替）</th></tr>
+    <tr><td><span class="btn mode">SW-G</span></td><td>羽田</td><td>A：16R/34L・3000m　B：04/22・2500m　C：16L/34R・3360m　D：05/23・2500m</td></tr>
+    <tr><td><span class="btn mode">SW-H</span></td><td>新千歳</td><td>A：01R/19L・3000m　B：01L/19R・3000m</td></tr>
+    <tr><td><span class="btn mode">SW-I</span></td><td>成田</td><td>A：16R/34L・4000m　B：16L/34R・2500m</td></tr>
+    <tr><td><span class="btn mode">SW-J</span></td><td>関西</td><td>A：06R/24L・3500m　B：06L/24R・4000m</td></tr>
+  </table>
+  <p><b>同じ空港のボタンを短押し</b>するたびに滑走路が A→B→C→D と変わります。<b>空港ボタンを長押し</b>すると空港モードを終わってレーダーに戻ります。</p>
+
+  <div class="fig">
+    <div>
+      <div class="art">
+      <svg width="264" height="352" viewBox="0 0 240 320" font-family="sans-serif">
+        <rect width="240" height="320" fill="#061206"/>
+        <text x="115" y="24" font-size="11" fill="#7ee787">N</text>
+        <!-- other runway -->
+        <g transform="translate(80,120) rotate(35)">
+          <rect x="-42" y="-4" width="84" height="8" fill="#37474f" stroke="#607d8b"/>
+        </g>
+        <!-- selected runway -->
+        <g transform="translate(140,190) rotate(-30)">
+          <rect x="-58" y="-5" width="116" height="10" fill="#37474f" stroke="#00e5ff" stroke-width="2"/>
+        </g>
+        <text x="66" y="140" font-size="10" fill="#00e5ff">16R</text>
+        <text x="168" y="252" font-size="10" fill="#00e5ff">34L</text>
+        <!-- aircraft -->
+        <circle cx="96" cy="150" r="4" fill="#39d353"/>
+        <circle cx="185" cy="120" r="4" fill="#39d353"/>
+        <g fill="#00e5ff">
+          <path transform="translate(150,205) scale(1.3) rotate(-30)" d="M0,-9 L2,-2 L8,4 L8,6 L2,4 L2,8 L4,10 L4,12 L0,11 L-4,12 L-4,10 L-2,8 L-2,4 L-8,6 L-8,4 L-2,-2 Z"/>
+        </g>
+        <!-- ground squares -->
+        <g fill="#9e9e9e">
+          <rect x="128" y="222" width="5" height="5"/><rect x="140" y="228" width="5" height="5"/><rect x="118" y="230" width="5" height="5"/>
+        </g>
+        <text x="8" y="308" font-size="11" fill="#9e9e9e">R=0-10</text>
+        <text x="140" y="308" font-size="11" fill="#9e9e9e">HANEDA A ARR</text>
+      </svg>
+      </div>
+      <div class="figtitle">空港モード：滑走路ビュー（上から）</div>
+    </div>
+    <div class="cap">
+      <ul>
+        <li>その空港の<b>全部の滑走路</b>が、実際の配置と向きで描かれます</li>
+        <li>選択中の滑走路は<b>水色</b>で、両端に番号（16Rなど）が出ます</li>
+        <li>距離と方角は、選択中の滑走路が中心です</li>
+        <li>地上を走っている飛行機は<b>小さいグレーの四角</b>で出るだけです（選べません）</li>
+        <li><span class="btn">KO</span> 短押しでレンジ変更（0-5 / 0-10 / 0-15 / 0-20km）</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>ARR（着陸）と DEP（離陸）</h3>
+  <p><span class="btn">SW-D</span> 短押しで切り替えます。空港モードに入った直後は ARR です。</p>
+  <div class="ledrow">
+    <div class="ledbox"><b>ARR（着陸）</b><br>これから着陸する飛行機だけ。着陸コース（3度の坂道）より高い飛行機は出ません</div>
+    <div class="ledbox"><b>DEP（離陸）</b><br>離陸した飛行機だけ。高さの制限はありません</div>
+  </div>
+  <p class="small">右下の表示が <b>HANEDA A ARR</b> のように「空港名＋滑走路＋ARR/DEP」になります。水平に飛んでいる間も判定がコロコロ変わらないよう工夫されているので、表示はちらつきません。</p>
+
+  <h3>プロファイルビュー ― 横から眺める</h3>
+  <p>空港モードで飛行機を選んで <span class="btn">SW-C</span> を<b>短く押す</b>とロックオンし、画面が「横から見た図」に変わります。着陸の坂道を降りてくる様子や、離陸で上がっていく様子が見られます。</p>
+  <div class="fig">
+    <div>
+      <div class="art">
+      <svg width="264" height="352" viewBox="0 0 240 320" font-family="sans-serif">
+        <rect width="240" height="320" fill="#061206"/>
+        <text x="8" y="20" font-size="11" fill="#7ee787">ANA123 B738 ALT:1719ft VS:-700</text>
+        <!-- gridlines -->
+        <g stroke="#1e6b1e" stroke-width="1">
+          <line x1="10" y1="90" x2="230" y2="90"/><line x1="10" y1="140" x2="230" y2="140"/><line x1="10" y1="190" x2="230" y2="190"/>
+        </g>
+        <g font-size="8" fill="#5a7a5a">
+          <text x="12" y="86">3000ft</text><text x="12" y="136">2000ft</text><text x="12" y="186">1000ft</text>
+        </g>
+        <!-- glide slope (displayed end only) -->
+        <line x1="72" y1="252" x2="230" y2="196" stroke="#ffd54f" stroke-width="1.5" stroke-dasharray="6 4"/>
+        <!-- ground + runway at the left edge -->
+        <line x1="10" y1="252" x2="230" y2="252" stroke="#607d8b" stroke-width="2"/>
+        <rect x="14" y="248" width="58" height="6" fill="#90a4ae"/>
+        <text x="60" y="272" font-size="10" fill="#00e5ff">34L</text>
+        <!-- trail + plane -->
+        <path d="M228,200 Q180,212 145,226 T104,238" fill="none" stroke="#e91e9c" stroke-width="2.5"/>
+        <g fill="#00e5ff">
+          <path transform="translate(100,240) scale(1.3) rotate(250)" d="M0,-9 L2,-2 L8,4 L8,6 L2,4 L2,8 L4,10 L4,12 L0,11 L-4,12 L-4,10 L-2,8 L-2,4 L-8,6 L-8,4 L-2,-2 Z"/>
+        </g>
+        <text x="140" y="308" font-size="11" fill="#9e9e9e">HANEDA A ARR</text>
+      </svg>
+      </div>
+      <div class="figtitle">プロファイルビュー（横から）</div>
+    </div>
+    <div class="cap">
+      <ul>
+        <li><b>横軸</b>：滑走路からの距離、<b>縦軸</b>：高さ。滑走路は<b>左端</b>にあり、ロックした飛行機のいる側だけを全幅で大きく表示します（着陸なら進入側、離陸なら上昇側）</li>
+        <li><b>黄色い破線</b>：理想の着陸コース（3度の坂道）。表示側の滑走路の端からだけ引かれています</li>
+        <li><b>ピンクの線</b>：飛行機の高さの軌跡</li>
+        <li>コースから横に0.5km以上それると <b>OFF PATH XTK</b> と出ます</li>
+        <li>ロック中は U2 が詳細表示になり、<span class="btn">SW-A</span> <span class="btn">SW-B</span> でスクロール。<span class="btn">KO</span> のレンジ変更も効きます</li>
+        <li>やめるときは <span class="btn">SW-C</span> <b>長押し</b>（滑走路や空港を変える、S1でNearModeへ、でも外れます）</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="special">
+  <h2>8. 特別機モード ― 軍用機とヘリだけ</h2>
+  <p><span class="btn sub">S2</span> を <b>NC側</b> に倒すと入ります。軍用機（MIL）とヘリコプター（HELI）だけを表示します。NearModeと空港モードのあいだは効きません。</p>
+  <div class="fig">
+    <div>
+      <div class="art">
+      <svg width="264" height="352" viewBox="0 0 240 320" font-family="sans-serif">
+        <rect width="240" height="320" fill="#061206"/>
+        <text x="8" y="18" font-size="11" fill="#ffb74d">KANTO23 C30J</text>
+        <circle cx="120" cy="185" r="105" fill="none" stroke="#1e6b1e" stroke-width="2"/>
+        <circle cx="120" cy="185" r="70" fill="none" stroke="#1e6b1e" stroke-width="1.5"/>
+        <circle cx="120" cy="185" r="35" fill="none" stroke="#1e6b1e" stroke-width="1.5"/>
+        <text x="115" y="72" font-size="11" fill="#7ee787">N</text>
+        <circle cx="120" cy="185" r="3.5" fill="#fff"/>
+        <!-- fighter -->
+        <g fill="#fb8c00">
+          <path transform="translate(150,130) rotate(30)" d="M0,-12 L2,-2 L3,0 L10,7 L4,5 L3,8 L6,11 L2,10 L0,10 L-2,10 L-6,11 L-3,8 L-4,5 L-10,7 L-3,0 L-2,-2 Z"/>
+        </g>
+        <text x="158" y="122" font-size="9" fill="#fb8c00">C30J</text>
+        <!-- heli -->
+        <g stroke="#fdd835" stroke-width="2" fill="#fdd835">
+          <line x1="70" y1="238" x2="70" y2="252"/>
+          <line x1="58" y1="245" x2="82" y2="245"/>
+          <circle cx="70" cy="245" r="4"/>
+        </g>
+        <text x="80" y="240" font-size="9" fill="#fdd835">EC45</text>
+        <!-- selected fighter -->
+        <g fill="#00e5ff">
+          <path transform="translate(90,215) scale(1.3) rotate(-50)" d="M0,-12 L2,-2 L3,0 L10,7 L4,5 L3,8 L6,11 L2,10 L0,10 L-2,10 L-6,11 L-3,8 L-4,5 L-10,7 L-3,0 L-2,-2 Z"/>
+        </g>
+        <text x="8" y="308" font-size="11" fill="#9e9e9e">R=10-50</text>
+        <text x="172" y="308" font-size="11" fill="#9e9e9e">SPECIAL</text>
+      </svg>
+      </div>
+      <div class="figtitle">特別機モードのU1</div>
+    </div>
+    <div class="cap">
+      <ul>
+        <li>飛行機の<b>形が種類で変わります</b>：軍用機は戦闘機の形、ヘリはローターの形</li>
+        <li>色は <b style="color:var(--orange)">MIL＝オレンジ</b>、<b style="color:var(--yellow)">HELI＝黄色</b>、選択中は水色</li>
+        <li>名前の代わりに<b>機種コード</b>（C30Jなど）が出ます。U3のリストと見比べられます</li>
+        <li>U2は常に選択中の特別機の詳細です（先頭にレンジと機数の行つき）</li>
+        <li><span class="btn">SW-C</span> <b>短押し＝ロックオン</b>（NearModeと同じ追いかけ方）。やめるときは<b>長押し</b>、またはS2を戻す</li>
+      </ul>
+    </div>
+  </div>
+  <div class="fig">
+    <div>
+      <div class="art">
+      <svg width="320" height="150" viewBox="0 0 240 135" font-family="sans-serif">
+        <rect width="240" height="135" fill="#0a0f0a"/>
+        <g font-size="14" fill="#fff">
+          <text x="10" y="24">MIL   C30J</text>
+          <text x="10" y="46" fill="#00e5ff">MIL   P1</text>
+          <text x="10" y="68">HELI  EC45</text>
+          <text x="10" y="90">HELI  B407</text>
+          <text x="10" y="112">MIL   KC767</text>
+        </g>
+      </svg>
+      </div>
+      <div class="figtitle">特別機モードのU3（1列リスト）</div>
+    </div>
+    <div class="cap">
+      <ul>
+        <li>U3は<b>1列</b>になり、「種別＋機種コード」が1行に1機ずつ並びます</li>
+        <li>選択はロータリーと <span class="btn">SW-A</span> <span class="btn">SW-B</span></li>
+      </ul>
+      <div class="warn"><b>注意：</b>電波（ADS-B）を出していない飛行機は、飛んでいても画面に映りません。編隊で飛んでいる場合は、1機だけ出ることもあります。</div>
+    </div>
+  </div>
+  <p class="small">一般モードの画面には旅客機の形だけが出ます。軍用機とヘリは、この特別機モードでのみ表示されます。</p>
+</section>
+
+<section id="zukan">
+  <h2>9. 図鑑 ― 見つけた飛行機をコレクション</h2>
+  <p>気に入った飛行機を「図鑑」に登録して、あとから眺められる機能です。データはインターネット上のデータベース（Firebase）に保存されるので、本体の電源を切っても消えません。</p>
+
+  <h3>登録のしかた</h3>
+  <div class="flow">
+    <div class="step"><b>① 選ぶ</b>登録したい飛行機を選択する（どのモードでもOK）</div>
+    <div class="arrow">→</div>
+    <div class="step"><b>② SW-E 短押し</b>登録スタート</div>
+    <div class="arrow">→</div>
+    <div class="step"><b>③ SAVED</b>U1の右下に約2.5秒「SAVED」と出たら完了！</div>
+  </div>
+  <ul>
+    <li>同じ飛行機をもう一度登録すると、新しく増えるのではなく<b>「回数+1」と最終日時の更新</b>になります（初めての日時は残ります）</li>
+    <li>保存されるのは：便名・登録番号・機種・機種名・運航者・種別・初めて見た日時・最後に見た日時・回数・最後の距離と高度</li>
+    <li>登録済みの飛行機は、U2の詳細画面で名前の後ろに <b>*</b> が付きます</li>
+  </ul>
+
+  <h3>図鑑を開く</h3>
+  <p><span class="btn">SW-E</span> を<b>長押し</b>すると図鑑モードになります（もう一度長押しで閉じます）。</p>
+  <div class="fig">
+    <div>
+      <div class="art">
+      <svg width="264" height="352" viewBox="0 0 240 320" font-family="sans-serif">
+        <rect width="240" height="320" fill="#061206"/>
+        <text x="10" y="26" font-size="16" fill="#00e5ff">ZUKAN</text>
+        <text x="196" y="26" font-size="12" fill="#9e9e9e">1/3</text>
+        <g fill="#cfe8cf">
+          <path transform="translate(120,74) scale(1.6)" d="M0,-12 L2,-2 L3,0 L10,7 L4,5 L3,8 L6,11 L2,10 L0,10 L-2,10 L-6,11 L-3,8 L-4,5 L-10,7 L-3,0 L-2,-2 Z"/>
+        </g>
+        <text x="98" y="128" font-size="26" fill="#00e5ff">P1</text>
+        <text x="106" y="150" font-size="12" fill="#9e9e9e">MIL</text>
+        <text x="52" y="176" font-size="12" fill="#cfe8cf">KAWASAKI P-1</text>
+        <g font-size="12" fill="#cfe8cf">
+          <text x="10" y="204">REG: 87-1234</text>
+          <text x="10" y="224">CALL: ----</text>
+          <text x="10" y="244">OP: ---</text>
+          <text x="10" y="264">1ST: 2026-12-08 15:40</text>
+          <text x="10" y="284">LAST: 2026-12-08 15:40</text>
+          <text x="10" y="304">CNT: 1</text>
+        </g>
+        <text x="186" y="308" font-size="11" fill="#9e9e9e">ZUKAN</text>
+      </svg>
+      </div>
+      <div class="figtitle">図鑑ページ（U1）</div>
+    </div>
+    <div class="cap">
+      <ul>
+        <li>U1に選んだ飛行機の<b>図鑑ページ</b>が出ます：絵（種別の形）、機種、機種名、登録番号、初めて見た日・最後に見た日・回数など</li>
+        <li>U3には図鑑リスト（1列、「機種コード 登録番号」）。<b>最後に見た順</b>に並びます。表示は最大60件（データベースには全部残っています）</li>
+        <li>選択はロータリーと <span class="btn">SW-A</span> <span class="btn">SW-B</span></li>
+        <li>Pushや他のボタンを押すと図鑑を閉じて、そのボタンの仕事をします。S1/S2の切替でも閉じます</li>
+        <li>まだ何も登録していないと <b>NO DATA</b> と出ます</li>
+      </ul>
+      <p class="small">図鑑はパソコンやスマホでも見られます：Firebaseコンソール → プロジェクト「hhap-zukan」→ Realtime Database → データ。</p>
+    </div>
+  </div>
+</section>
+
+<section id="modes">
+  <h2>10. モード表示の早見表</h2>
+  <p>U1の<b>右下</b>に出る文字で、今のモードが分かります。</p>
+  <table>
+    <tr><th style="width:190px">表示</th><th>意味</th><th>入り方</th></tr>
+    <tr><td><b>RADAR</b></td><td>レーダーモード（一般機）</td><td>基本の状態</td></tr>
+    <tr><td><b>NEAR</b></td><td>NearMode</td><td>S1をNC側</td></tr>
+    <tr><td><b>NEAR LOCK</b></td><td>NearModeでロック中</td><td>NearModeで SW-C 短押し</td></tr>
+    <tr><td><b>SPECIAL</b></td><td>特別機モード</td><td>S2をNC側</td></tr>
+    <tr><td><b>SP LOCK</b></td><td>特別機モードでロック中</td><td>特別機モードで SW-C 短押し</td></tr>
+    <tr><td><b>HANEDA A ARR</b> など</td><td>空港モード（空港名・滑走路・着陸/離陸）</td><td>SW-G/H/I/J を押す</td></tr>
+    <tr><td><b>ZUKAN</b></td><td>図鑑モード</td><td>SW-E 長押し</td></tr>
+    <tr><td><b>SAVED</b></td><td>図鑑への登録が完了（約2.5秒だけ出る）</td><td>SW-E 短押しのあと自動で</td></tr>
+  </table>
+  <h3>ボタン働きの早見表</h3>
+  <table>
+    <tr><th style="width:110px">ボタン</th><th>短押し</th><th>長押し</th></tr>
+    <tr><td><span class="btn">KO</span></td><td>レンジ切替</td><td>自由レンジ調整（レーダーモードのみ）</td></tr>
+    <tr><td><span class="btn">Push</span></td><td>U2の A⇔B 切替</td><td>―（自由レンジの確定にも使う）</td></tr>
+    <tr><td><span class="btn">SW-A/B</span></td><td>選択を前後／詳細のスクロール</td><td>―</td></tr>
+    <tr><td><span class="btn">SW-C</span></td><td>ロックオン（Near・空港・特別機）</td><td>ロック解除</td></tr>
+    <tr><td><span class="btn">SW-D</span></td><td>ARR⇔DEP 切替（空港モードのみ）</td><td>―</td></tr>
+    <tr><td><span class="btn">SW-E</span></td><td>図鑑に登録</td><td>図鑑モードを開く／閉じる</td></tr>
+    <tr><td><span class="btn">SW-F</span></td><td colspan="2">（未使用）</td></tr>
+    <tr><td><span class="btn">SW-G〜J</span></td><td>空港へ入る／滑走路の切替</td><td>空港モードを終わる</td></tr>
+    <tr><td><span class="btn sub">S3</span></td><td>スリープ（待機画面ではWi-Fi開始）</td><td>LED点滅のミュート（SSID画面では削除）</td></tr>
+  </table>
+</section>
+
+<section id="trouble">
+  <h2>11. 困ったとき</h2>
+  <table>
+    <tr><th style="width:230px">症状</th><th>対処</th></tr>
+    <tr><td>パソコンから書き込むときにCOMポートのエラーが出る</td><td>コードの問題ではありません。Arduino IDEの「ツール→ポート」を選び直す、シリアルモニタを閉じる、USBを挿し直してみてください。</td></tr>
+    <tr><td>Wi-Fiにつながらない／変えたい</td><td>SSID選択画面で、S3短押し＝探し直し、S3長押し＝削除、KO長押し＝新規登録（設定用APモード）。</td></tr>
+    <tr><td>GPSが掴まない</td><td>屋外か窓際に置いてください。屋内向けの位置取得（beaconDB方式）は準備中です。</td></tr>
+    <tr><td>特別機が映らない</td><td>電波を出していない飛行機は仕様上映りません。飛んでいても出ないことがあります。</td></tr>
+    <tr><td>満充電でも電池が100%にならない</td><td>約95〜100%が正常範囲です。</td></tr>
+    <tr><td>画面が止まった・様子がおかしい</td><td>SW11で電源を入れ直してください。</td></tr>
+  </table>
+</section>
+
+<footer>HHAP かんたん操作マニュアル（図解版）― メイン fixed48 ／ サブ fixed7 時点の仕様です。機能が増えたら更新します。</footer>
+
+</div>
+</body>
+</html>
