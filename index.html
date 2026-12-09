@@ -76,7 +76,7 @@
 <header class="hero">
   <h1>HHAP かんたん操作マニュアル</h1>
   <p>HH Aircraft Radar System ― 近くを飛ぶ飛行機を映し出すレーダーです。図を見ながら、順番に覚えていきましょう。<br>
-  対象ファームウェア：メイン fixed48 ／ サブ fixed7（2026-12-08 時点）</p>
+  対象ファームウェア：メイン fixed64 ／ サブ fixed7（2026-12-09 時点）</p>
 </header>
 
 <div class="toc">
@@ -364,6 +364,15 @@
 
   <h3>U3 ― リスト画面</h3>
   <p>U3には便名のリストが<b>2列</b>で出ます。選択中の飛行機が水色です。ロータリーやSW-A/SW-Bで選択を動かすと、U1・U2も連動します。</p>
+
+  <h3>ロックオン ― 1機を追いかけ続ける</h3>
+  <ul>
+    <li>飛行機を選んで <span class="btn">SW-C</span> <b>短押し＝ロックオン</b>。ふつうのレーダーモードでもロックできます。ロックした飛行機は表示レンジの外に出ても<b>450kmまで追いかけます</b></li>
+    <li>U1ではロック機にマゼンタの軌跡が描かれ、表示レンジは距離に合わせて<b>自動で広がります</b>（狭くは戻りません）。右下の表示は <b>LOCK</b> になります</li>
+    <li>U2はロック機の詳細表示（先頭が <b>LOCK:</b>）になり、<span class="btn">SW-A</span> <span class="btn">SW-B</span> でスクロール。選択とロータリーは固定されます</li>
+    <li>ロック中は <span class="btn">KO</span> のレンジ変更は効きません（NearModeと同じ）</li>
+    <li>やめるときは <span class="btn">SW-C</span> <b>長押し</b>。ほかのモードへ移る、450km以上離れる、約10秒見失う、でも解除されます</li>
+  </ul>
 </section>
 
 <section id="near">
@@ -655,6 +664,7 @@
   <table>
     <tr><th style="width:190px">表示</th><th>意味</th><th>入り方</th></tr>
     <tr><td><b>RADAR</b></td><td>レーダーモード（一般機）</td><td>基本の状態</td></tr>
+    <tr><td><b>LOCK</b></td><td>レーダーモードでロック中</td><td>レーダーモードで SW-C 短押し</td></tr>
     <tr><td><b>NEAR</b></td><td>NearMode</td><td>S1をNC側</td></tr>
     <tr><td><b>NEAR LOCK</b></td><td>NearModeでロック中</td><td>NearModeで SW-C 短押し</td></tr>
     <tr><td><b>SPECIAL</b></td><td>特別機モード</td><td>S2をNC側</td></tr>
@@ -669,7 +679,7 @@
     <tr><td><span class="btn">KO</span></td><td>レンジ切替</td><td>自由レンジ調整（レーダーモードのみ）</td></tr>
     <tr><td><span class="btn">Push</span></td><td>U2の A⇔B 切替</td><td>―（自由レンジの確定にも使う）</td></tr>
     <tr><td><span class="btn">SW-A/B</span></td><td>選択を前後／詳細のスクロール</td><td>―</td></tr>
-    <tr><td><span class="btn">SW-C</span></td><td>ロックオン（Near・空港・特別機）</td><td>ロック解除</td></tr>
+    <tr><td><span class="btn">SW-C</span></td><td>ロックオン（全モード）</td><td>ロック解除</td></tr>
     <tr><td><span class="btn">SW-D</span></td><td>ARR⇔DEP 切替（空港モードのみ）</td><td>―</td></tr>
     <tr><td><span class="btn">SW-E</span></td><td>図鑑に登録</td><td>図鑑モードを開く／閉じる</td></tr>
     <tr><td><span class="btn">SW-F</span></td><td colspan="2">（未使用）</td></tr>
@@ -691,7 +701,7 @@
   </table>
 </section>
 
-<footer>HHAP かんたん操作マニュアル（図解版）― メイン fixed48 ／ サブ fixed7 時点の仕様です。機能が増えたら更新します。</footer>
+<footer>HHAP かんたん操作マニュアル（図解版）― メイン fixed64 ／ サブ fixed7 時点の仕様です。機能が増えたら更新します。</footer>
 
 </div>
 </body>
